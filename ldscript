@@ -1,0 +1,79 @@
+OUTPUT_ARCH(arm)
+ENTRY(_start)
+PHDRS
+{
+  rom_load PT_LOAD FLAGS(4);
+}
+MEMORY
+{
+  /* Kernel reserved: 0x00000000-0x000001FF (512 bytes)
+     User RAM:        0x00000200-0x000007FF (1536 bytes, stack top at 0x800) */
+  ram : o = 0x00000200, l = 0x600
+  rom : o = 0x02000000, l = 0x1E000
+  file : o = 0, l = 0x1E000
+}
+SECTIONS
+{
+  .text : AT(ADDR(.text) - 0x02000000)
+  {
+    *(.text)
+    *(.text.*)
+    *(.strings)
+  } > rom :rom_load
+  
+  .rodata : AT(ADDR(.rodata) - 0x02000000)
+  {
+    *(.rodata)
+    *(.rodata.*)
+    *all.rodata*(*)
+    *(.roda)
+    *(.gnu.linkonce.r*)
+    SORT(CONSTRUCTORS)
+    . = ALIGN(4);
+  } > rom :rom_load
+  
+  .tors : AT(ADDR(.tors) - 0x02000000)
+  {
+    ___ctors = . ;
+    *(.ctors)
+    ___ctors_end = . ;
+    ___dtors = . ;
+    *(.dtors)
+    ___dtors_end = . ;
+  } > rom :rom_load
+  
+  .glue_7 : AT(ADDR(.glue_7) - 0x02000000)
+  {
+    *(.glue_7)
+    _glut_7 = . ; 
+  } > rom :rom_load
+  
+  .glue_7t : AT(ADDR(.glue_7t) - 0x02000000)
+  {
+    *(.glue_7t)
+    _glut_7t = . ; 
+  } > rom :rom_load
+  
+  .data : AT(ADDR(.data) - 0x02000000)
+  {
+    *(.data)
+    *(.data.*)
+    . = ALIGN(4);
+  } > rom :rom_load
+  
+  .buffer : AT(ADDR(.buffer) - 0x02000000)
+  {
+    _buffer = . ; 
+    *(.buffer)
+  } > rom :rom_load
+  
+  .bss (NOLOAD) :
+  {
+    _bss_start = . ;
+    *(.bss)
+    *(.bss.*)
+    *(COMMON)
+    . = ALIGN(4);
+    _bss_end = . ;
+  } > ram
+}
