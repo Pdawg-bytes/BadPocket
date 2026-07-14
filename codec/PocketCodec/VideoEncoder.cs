@@ -402,8 +402,8 @@ static class VideoEncoder
     static void WriteHeader(BinaryWriter bw, int frameCount)
     {
         bw.Write([(byte)'P', (byte)'K', (byte)'V', (byte)'D']);
-        bw.Write((byte)Width);
-        bw.Write((byte)Height);
+        bw.Write((ushort)Width);
+        bw.Write((ushort)Height);
         bw.Write((byte)TileSize);
         bw.Write((ushort)Dict1Size);
         bw.Write((ushort)Dict2Size);

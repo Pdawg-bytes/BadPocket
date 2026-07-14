@@ -56,8 +56,9 @@ s32 PKVD_Init(DecoderState *state, const u8 *data, u32 dataSize)
     if (magic[0] != 'P' || magic[1] != 'K' || magic[2] != 'V' || magic[3] != 'D')
         return -1;
     
-    u8 width    = FileReader_ReadU8(&state->reader);
-    u8 height   = FileReader_ReadU8(&state->reader);
+    u16 width   = FileReader_ReadU16(&state->reader);
+    u16 height  = FileReader_ReadU16(&state->reader);
+    // other tile sizes are not supported here but we have to consume it anyways.
     u8 tileSize = FileReader_ReadU8(&state->reader);
 
     state->dict1Size    = FileReader_ReadU16(&state->reader);

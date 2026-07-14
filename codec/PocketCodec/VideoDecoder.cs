@@ -26,8 +26,8 @@ internal static class VideoDecoder
             return;
         }
 
-        int width      = br.ReadByte();
-        int height     = br.ReadByte();
+        int width      = br.ReadUInt16();
+        int height     = br.ReadUInt16();
         int tileSize   = br.ReadByte();
         int dict1Size  = br.ReadUInt16();
         int dict2Size  = br.ReadUInt16();
